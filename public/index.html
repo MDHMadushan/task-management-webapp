@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Professional Task Manager</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    
+    <!-- NAVBAR -->
+    
+    <nav class="navbar navbar-expand-lg sticky-nav">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="brand-icon-wrapper">
+                    <i class="fas fa-check-double"></i>
+                </div>
+                <span class="brand-text">TaskFlow</span>
+                <span class="brand-badge">Pro</span>
+            </a>
+            
+            <div class="nav-stats">
+                <div class="stat-item">
+                    <i class="fas fa-circle-check stat-icon text-success"></i>
+                    <span class="stat-number" id="completedCount">0</span>
+                    <span class="stat-label">Done</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <i class="fas fa-circle-exclamation stat-icon text-warning"></i>
+                    <span class="stat-number" id="pendingCount">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <i class="fas fa-list-check stat-icon text-primary"></i>
+                    <span class="stat-number" id="totalCount">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+   
+    <!-- HERO SECTION -->
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-wrapper">
+                <div class="row align-items-center">
+                    <div class="col-lg-7">
+                        <div class="hero-content">
+                            <div class="hero-tag">
+                                <i class="fas fa-rocket"></i>
+                                Smart Task Management
+                            </div>
+                            <h1 class="hero-title">
+                                Stay <span class="highlight">Organized</span><br>
+                                & Get More Done
+                            </h1>
+                            <p class="hero-desc">
+                                Track, prioritize, and complete your tasks with our intuitive 
+                                task management system. Boost your productivity today.
+                            </p>
+                            <div class="hero-features">
+                                <span><i class="fas fa-check-circle"></i> Easy to use</span>
+                                <span><i class="fas fa-check-circle"></i> Real-time updates</span>
+                                <span><i class="fas fa-check-circle"></i> Smart filters</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="hero-visual">
+                            <div class="floating-cards">
+                                <div class="float-card card-1">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Task Completed</span>
+                                </div>
+                                <div class="float-card card-2">
+                                    <i class="fas fa-clock"></i>
+                                    <span>In Progress</span>
+                                </div>
+                                <div class="float-card card-3">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>New Task</span>
+                                </div>
+                            </div>
+                            <div class="hero-circle"></div>
+                            <div class="hero-circle-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <!-- MAIN CONTENT -->
+  
+    <section class="main-section">
+        <div class="container">
+            
+           
+            <div class="section-header">
+                <div class="section-header-left">
+                    <div class="section-icon">
+                        <i class="fas fa-pen-to-square"></i>
+                    </div>
+                    <div>
+                        <h3 class="section-title">Create New Task</h3>
+                        <p class="section-subtitle">Add a new task to your list</p>
+                    </div>
+                </div>
+                <div class="section-header-right">
+                    <span class="required-badge"><i class="fas fa-asterisk"></i> Required fields</span>
+                </div>
+            </div>
+
+            <!-- Add Task Card -->
+            <div class="card-glass add-task-card">
+                <form id="taskForm" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <i class="fas fa-heading field-icon"></i>
+                                <input type="text" id="title" class="form-control form-control-custom" 
+                                       placeholder="Task Title" required>
+                                <label>Task Title <span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating-custom">
+                                <i class="fas fa-align-left field-icon"></i>
+                                <input type="text" id="description" class="form-control form-control-custom" 
+                                       placeholder="Description (optional)">
+                                <label>Description</label>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-floating-custom">
+                                <i class="fas fa-flag field-icon"></i>
+                                <select id="priority" class="form-select form-select-custom" required>
+                                    <option value="">Priority</option>
+                                    <option value="High">🔴 High</option>
+                                    <option value="Medium">🟡 Medium</option>
+                                    <option value="Low">🟢 Low</option>
+                                </select>
+                                <label>Priority <span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-floating-custom">
+                                <i class="fas fa-calendar-day field-icon"></i>
+                                <input type="date" id="dueDate" class="form-control form-control-custom" required>
+                                <label>Due Date <span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-outline-custom">
+                            <i class="fas fa-rotate-left"></i> Reset
+                        </button>
+                        <button type="submit" class="btn btn-primary-custom">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ===== FILTER SECTION ===== -->
+            <div class="section-header mt-5">
+                <div class="section-header-left">
+                    <div class="section-icon">
+                        <i class="fas fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="section-title">Filter Tasks</h3>
+                        <p class="section-subtitle">Narrow down your task list</p>
+                    </div>
+                </div>
+                <div class="section-header-right">
+                    <button class="btn btn-clear-filters" id="clearFilters">
+                        <i class="fas fa-undo"></i> Clear Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Cards -->
+            <div class="card-glass filter-card">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="filter-group">
+                            <div class="filter-label">
+                                <i class="fas fa-flag text-warning"></i>
+                                <span>Priority</span>
+                            </div>
+                            <select id="filterPriority" class="form-select filter-select">
+                                <option value="All">All Priorities</option>
+                                <option value="High">🔴 High</option>
+                                <option value="Medium">🟡 Medium</option>
+                                <option value="Low">🟢 Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="filter-group">
+                            <div class="filter-label">
+                                <i class="fas fa-circle-check text-info"></i>
+                                <span>Status</span>
+                            </div>
+                            <select id="filterStatus" class="form-select filter-select">
+                                <option value="All">All Status</option>
+                                <option value="Pending">⏳ Pending</option>
+                                <option value="In Progress">🔄 In Progress</option>
+                                <option value="Completed">✅ Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-active" id="filterActive">
+                    
+                </div>
+            </div>
+
+            <div class="section-header mt-5">
+                <div class="section-header-left">
+                    <div class="section-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <div>
+                        <h3 class="section-title">Your Tasks</h3>
+                        <p class="section-subtitle" id="taskCountDisplay">Showing all tasks</p>
+                    </div>
+                </div>
+                <div class="section-header-right">
+                    <span class="task-count-badge" id="taskCountBadge">
+                        <i class="fas fa-tasks"></i> <span id="taskCountNumber">0</span> tasks
+                    </span>
+                </div>
+            </div>
+
+            <!-- Task Table -->
+            <div class="card-glass table-container">
+                <div class="table-responsive">
+                    <table class="task-table" id="taskTable">
+                        <thead>
+                            <tr>
+                                <th class="col-title"><i class="fas fa-heading"></i> Task Title</th>
+                                <th class="col-description"><i class="fas fa-align-left"></i> Description</th>
+                                <th class="col-priority"><i class="fas fa-flag"></i> Priority</th>
+                                <th class="col-due-date"><i class="fas fa-calendar-day"></i> Due Date</th>
+                                <th class="col-status"><i class="fas fa-circle-check"></i> Status</th>
+                                <th class="col-actions"><i class="fas fa-tools"></i> Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taskTableBody">
+                          
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-table"></i>
+                </div>
+                <h4>No tasks found</h4>
+                <p id="emptyMessage">Create your first task to get started!</p>
+            </div>
+
+        </div>
+    </section>
+
+  
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
